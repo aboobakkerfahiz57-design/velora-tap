@@ -2066,8 +2066,8 @@ $("publishPersonalCard").addEventListener("click", async () => {
         </div>
       `);
     }
-
-    const analyticsEvents = [...events, ...(personalCardEvents || [])];
+      function renderAnalytics() {
+      const analyticsEvents = [...events, ...(personalCardEvents || [])];
       const count = type => analyticsEvents.filter(event => event.event_type === type).length;
 
       
