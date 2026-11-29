@@ -2067,14 +2067,14 @@ $("publishPersonalCard").addEventListener("click", async () => {
       `);
     }
 
-    function renderAnalytics() {
-      const count = type => events.filter(event => event.event_type === type).length;
+    const analyticsEvents = [...events, ...(personalCardEvents || [])];
+      const count = type => analyticsEvents.filter(event => event.event_type === type).length;
 
       
       const nfc = count("nfc_tap");
       const qr = count("qr_scan");
       const views = count("profile_view");
-      const clicks = events.filter(event =>
+      const clicks = analyticsEvents.filter(event =>
         ["google_review_click", "whatsapp_click", "website_click", "instagram_click"].includes(event.event_type)
       ).length;
 
@@ -2084,7 +2084,7 @@ $("publishPersonalCard").addEventListener("click", async () => {
       $("analyticsClicks").textContent = clicks;
 
       const counts = {};
-      events.forEach(event => {
+      analyticsEvents.forEach(event => {
         counts[event.event_type] = (counts[event.event_type] || 0) + 1;
       });
 
