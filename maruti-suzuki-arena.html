@@ -998,7 +998,6 @@ async function recordMarutiProfileView(visitSource) {
         headers: {
           "Content-Type": "application/json",
           "apikey": MARUTI_ANALYTICS.publishableKey,
-          "Authorization": `Bearer ${MARUTI_ANALYTICS.publishableKey}`,
           "Prefer": "return=minimal"
         },
         body: JSON.stringify({
