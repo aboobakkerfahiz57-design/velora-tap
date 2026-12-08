@@ -946,7 +946,6 @@ const MARUTI_ANALYTICS = {
   cardCode: "VT-MARUTI-001",
   endpoints: {
     nfc: "maruti-nfc-tap",
-    profileView: "maruti-profile-view",
     qrScan: "maruti-qr-scan",
     linkClick: "maruti-link-click"
   }
@@ -990,16 +989,50 @@ function getMarutiVisitSource() {
   return (params.get("source") || "").trim().toLowerCase();
 }
 
+async function recordMarutiProfileView(visitSource) {
+  try {
+    const response = await fetch(
+      `${MARUTI_ANALYTICS.supabaseUrl}/rest/v1/business_events`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": MARUTI_ANALYTICS.publishableKey,
+          "Authorization": `Bearer ${MARUTI_ANALYTICS.publishableKey}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          business_id: "46a2e3f9-12ed-4689-bab7-7b5f73385e5b",
+          nfc_card_id: null,
+          event_type: "profile_view",
+          source: visitSource,
+          action_key: "profile_open"
+        }),
+        keepalive: true
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Maruti profile-view tracking failed:", errorText);
+      return false;
+    }
+
+    console.log("Maruti profile view recorded successfully.");
+    return true;
+  } catch (error) {
+    console.error("Maruti profile-view tracking error:", error);
+    return false;
+  }
+}
+
 function recordMarutiPageAnalytics() {
   const source = getMarutiVisitSource();
 
-  // A page view is recorded for every genuine page load.
-  // This is separate from the acquisition source (NFC, QR, or direct).
-  sendMarutiAnalyticsEvent(MARUTI_ANALYTICS.endpoints.profileView, {
-    event_type: "profile_view",
-    source: source || "direct",
-    action_key: "profile_open"
-  });
+  // Record profile views directly through Supabase REST.
+  // This does NOT require a separate Edge Function.
+  // A page view is recorded on each page load, with its acquisition source.
+  recordMarutiProfileView(source || "direct");
 
   // Count an NFC tap ONLY when the NFC tag URL contains ?source=nfc.
   if (source === "nfc") {
