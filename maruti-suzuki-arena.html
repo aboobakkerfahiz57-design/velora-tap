@@ -1050,8 +1050,45 @@ function recordMarutiPageAnalytics() {
   }
 }
 
-// Track clicks on configured external links only.
-// Internal section links (for example #testDrive) are not external clicks.
+// Record external link clicks directly through Supabase REST.
+// No additional Edge Function is required.
+// Internal page anchors and same-site links are deliberately excluded.
+async function recordMarutiLinkClick() {
+  try {
+    const response = await fetch(
+      `${MARUTI_ANALYTICS.supabaseUrl}/rest/v1/business_events`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": MARUTI_ANALYTICS.publishableKey,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          business_id: "46a2e3f9-12ed-4689-bab7-7b5f73385e5b",
+          nfc_card_id: null,
+          event_type: "link_click",
+          source: "profile",
+          action_key: "external_link_click"
+        }),
+        keepalive: true
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Maruti link-click tracking failed:", errorText);
+      return false;
+    }
+
+    console.log("Maruti link click recorded successfully.");
+    return true;
+  } catch (error) {
+    console.error("Maruti link-click tracking error:", error);
+    return false;
+  }
+}
+
 document.addEventListener("click", function (event) {
   const link = event.target.closest("a[href]");
   if (!link) return;
@@ -1068,12 +1105,8 @@ document.addEventListener("click", function (event) {
 
   if (destination.origin === window.location.origin) return;
 
-  sendMarutiAnalyticsEvent(MARUTI_ANALYTICS.endpoints.linkClick, {
-    source: "profile",
-    action_key: "external_link_click",
-    destination_url: destination.href,
-    link_text: (link.innerText || link.getAttribute("aria-label") || "").trim().slice(0, 120)
-  });
+  // Count only an actual external-link click.
+  recordMarutiLinkClick();
 });
 
 recordMarutiPageAnalytics();
