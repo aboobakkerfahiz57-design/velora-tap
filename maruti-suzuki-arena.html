@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c90018">
+  <meta name="description" content="Maruti Suzuki Arena - Mandovi Motors. Explore cars, book a test drive, request service and connect with our showroom.">
+  <title>Maruti Suzuki Arena | Mandovi Motors</title>
+
+  <style>
+    :root {
+      --red: #c90018;
+      --red-dark: #990015;
+      --red-light: #fff0f1;
+      --ink: #171d2a;
+      --muted: #737b89;
+      --line: #e8e9ed;
+      --white: #ffffff;
+      --surface: #f6f7f9;
+      --shadow: 0 12px 35px rgba(24, 30, 45, .08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Arial, sans-serif;
+      color: var(--ink);
+      background: #f4f5f7;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: 100%;
+      max-width: 760px;
+      min-height: 100vh;
+      margin: auto;
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,0,0,.05);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.96);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-symbol {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: white;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: -2px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: .6px;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .verified {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 1px solid #f4d2d6;
+      border-radius: 30px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      padding: 42px 24px 35px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,.16), transparent 25%),
+        linear-gradient(135deg, #a90016, #e00020 55%, #990015);
+      overflow: hidden;
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      width: 360px;
+      height: 360px;
+      pointer-events: none;
+    }
+
+    .hero::before { top: -240px; left: -120px; }
+    .hero::after { bottom: -280px; right: -100px; }
+
+    .arena-mark {
+      position: relative;
+      z-index: 1;
+      width: 106px;
+      height: 106px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border: 3px solid rgba(255,255,255,.8);
+      border-radius: 27px;
+      background: white;
+      color: var(--red);
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+
+    .arena-mark span {
+      font-size: 37px;
+      font-weight: 950;
+      letter-spacing: -5px;
+      transform: skew(-12deg);
+    }
+
+    .hero-kicker {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      opacity: .85;
+      margin-bottom: 9px;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(27px, 7vw, 43px);
+      line-height: 1.08;
+      font-weight: 950;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h2 {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      font-size: 16px;
+      letter-spacing: 5px;
+      font-weight: 650;
+    }
+
+    .hero-location {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      margin-top: 19px;
+      padding: 9px 17px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 30px;
+      background: rgba(255,255,255,.13);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-description {
+      position: relative;
+      z-index: 1;
+      max-width: 470px;
+      margin: 17px auto 0;
+      color: rgba(255,255,255,.9);
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 29px 22px;
+    }
+
+    .section-heading {
+      margin-bottom: 17px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .section-heading h3 {
+      font-size: 21px;
+      font-weight: 850;
+      letter-spacing: -.5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .service {
+      text-align: center;
+      padding: 17px 5px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: white;
+    }
+
+    .service-icon {
+      display: block;
+      color: var(--red);
+      font-size: 27px;
+      margin-bottom: 6px;
+    }
+
+    .service strong {
+      display: block;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .action {
+      min-height: 57px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 17px;
+      border: 1px solid #e3e4e8;
+      border-radius: 15px;
+      background: white;
+      font-size: 14px;
+      font-weight: 750;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .action:active { transform: scale(.985); }
+
+    .action-icon {
+      width: 27px;
+      color: var(--red);
+      font-size: 21px;
+      text-align: center;
+    }
+
+    .action-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 21px;
+    }
+
+    .action.primary {
+      color: white;
+      background: linear-gradient(110deg, #e00020, #a90016);
+      border-color: var(--red);
+      box-shadow: 0 8px 18px rgba(201,0,24,.17);
+    }
+
+    .action.primary .action-icon,
+    .action.primary .action-arrow { color: white; }
+
+    .launch-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .launch-visual {
+      min-height: 145px;
+      display: grid;
+      place-items: center;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(135deg, #242b3b, #555e70);
+    }
+
+    .launch-visual span {
+      font-size: 37px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .launch-visual strong { font-size: 18px; }
+
+    .launch-content { padding: 18px; }
+
+    .launch-content h4 { font-size: 17px; }
+
+    .launch-content p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 14px;
+    }
+
+    .launch-note {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: var(--red-light);
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .launch-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .small-button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--red);
+      color: white;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .small-button.secondary {
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .contact-panel {
+      padding: 21px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:last-child { border-bottom: 0; }
+
+    .contact-icon {
+      width: 39px;
+      height: 39px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--red-light);
+      color: var(--red);
+      font-size: 19px;
+    }
+
+    .contact-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact-row strong {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .form-card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .form-card h4 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .form-card > p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    .field { margin-bottom: 13px; }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 47px;
+      padding: 12px 13px;
+      border: 1px solid #dfe1e6;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(201,0,24,.08);
+    }
+
+    .submit {
+      width: 100%;
+      min-height: 49px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--red);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer {
+      padding: 35px 20px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(125deg, #a90016, #e00020);
+    }
+
+    .footer small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: .85;
+    }
+
+    .footer strong {
+      display: block;
+      font-size: 23px;
+      letter-spacing: 3px;
+      margin: 5px 0;
+    }
+
+    .footer p {
+      font-size: 12px;
+      opacity: .85;
+    }
+
+    .footer .copyright {
+      margin-top: 22px;
+      font-size: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 420px) {
+      .topbar { padding: 14px; }
+      .section { padding: 25px 16px; }
+      .services { gap: 6px; }
+      .service { padding: 13px 3px; }
+      .service strong { font-size: 10px; }
+      .verified { font-size: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-symbol">V</div>
+      <div>
+        <div class="brand-name">VELORA TAP</div>
+        <div class="brand-sub">DIGITAL BUSINESS PROFILE</div>
+      </div>
+    </div>
+    <div class="verified">✓ Business Profile</div>
+  </header>
+
+  <section class="hero">
+    <div class="arena-mark"><span>MS</span></div>
+    <div class="hero-kicker">WELCOME TO</div>
+    <h1>MARUTI SUZUKI</h1>
+    <h2>ARENA</h2>
+    <div class="hero-location">⌖ Mangaluru, Karnataka</div>
+    <p class="hero-description">
+      Maruti Suzuki Arena – Mandovi Motors.
+      Explore our services, connect with our showroom
+      and discover your next car.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <small>Our services</small>
+      <h3>Everything in one place</h3>
+      <p>Your showroom connection, just one tap away.</p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <span class="service-icon">🚘</span>
+        <strong>New Cars</strong>
+      </div>
+      <div class="service">
+        <span class="service-icon">🔧</span>
+        <strong>Car Service</strong>
+      </div>
+      <div class="service">
+        <span class="service-icon">⚙️</span>
+        <strong>Genuine Parts</strong>
+      </div>
+      <div class="service">
+        <span class="service-icon">☎</span>
+        <strong>Customer Care</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-heading">
+      <small>Connect with us</small>
+      <h3>Quick links</h3>
+    </div>
+
+    <div class="actions">
+      <a class="action primary" id="whatsappLink" href="#" target="_blank">
+        <span class="action-icon">◉</span>
+        <span>Chat with us on WhatsApp</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action" id="websiteLink" href="#" target="_blank" rel="noopener">
+        <span class="action-icon">◎</span>
+        <span>Visit Our Website</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action" href="#testDrive">
+        <span class="action-icon">▣</span>
+        <span>Book a Test Drive</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action" href="#service">
+        <span class="action-icon">🔧</span>
+        <span>Book a Service</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action" href="#enquiry">
+        <span class="action-icon">🚘</span>
+        <span>New Car Enquiry</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action" id="reviewLink" href="#" target="_blank" rel="noopener">
+        <span class="action-icon">★</span>
+        <span>Write a Google Review</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action" id="instagramLink" href="#" target="_blank" rel="noopener">
+        <span class="action-icon">◎</span>
+        <span>Follow on Instagram</span>
+        <span class="action-arrow">›</span>
+      </a>
+
+      <a class="action hidden" id="facebookLink" href="#" target="_blank" rel="noopener">
+        <span class="action-icon">f</span>
+        <span>Follow on Facebook</span>
+        <span class="action-arrow">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="launches">
+    <div class="section-heading">
+      <small>Discover</small>
+      <h3>Latest launches & offers</h3>
+      <p>Ask our showroom team about the latest models and offers.</p>
+    </div>
+
+    <div class="launch-card">
+      <div class="launch-visual">
+        <div>
+          <span>🚗</span>
+          <strong>Find your next Maruti Suzuki</strong>
+        </div>
+      </div>
+      <div class="launch-content">
+        <span class="launch-note">SHOWROOM ENQUIRY</span>
+        <h4>Explore the latest range</h4>
+        <p>
+          Contact Mandovi Motors for vehicle availability,
+          specifications, current offers and launch information.
+        </p>
+        <div class="launch-buttons">
+          <a class="small-button" href="#enquiry">Enquire Now</a>
+          <a class="small-button secondary" href="#testDrive">Book Test Drive</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testDrive">
+    <div class="section-heading">
+      <small>Experience your next car</small>
+      <h3>Book a Test Drive</h3>
+    </div>
+
+    <form class="form-card" onsubmit="submitEnquiry(event, 'TEST DRIVE')">
+      <h4>Request a test drive</h4>
+      <p>Share your details and our team can contact you.</p>
+
+      <div class="field">
+        <label for="tdName">Full Name *</label>
+        <input id="tdName" required maxlength="80" placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="tdPhone">Mobile Number *</label>
+        <input id="tdPhone" required type="tel" maxlength="15" placeholder="Enter mobile number">
+      </div>
+
+      <div class="field">
+        <label for="tdModel">Preferred Car *</label>
+        <input id="tdModel" required placeholder="Enter preferred model">
+      </div>
+
+      <div class="field">
+        <label for="tdDate">Preferred Date</label>
+        <input id="tdDate" type="date">
+      </div>
+
+      <button class="submit" type="submit">Send Test Drive Request →</button>
+      <div class="form-hint">Your request will be prepared for the showroom WhatsApp team.</div>
+    </form>
+  </section>
+
+  <section class="section" id="service">
+    <div class="section-heading">
+      <small>Vehicle care</small>
+      <h3>Book a Service</h3>
+    </div>
+
+    <form class="form-card" onsubmit="submitEnquiry(event, 'SERVICE BOOKING')">
+      <h4>Service appointment request</h4>
+      <p>Tell us about your vehicle and service requirement.</p>
+
+      <div class="field">
+        <label for="svName">Full Name *</label>
+        <input id="svName" required maxlength="80" placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="svPhone">Mobile Number *</label>
+        <input id="svPhone" required type="tel" maxlength="15" placeholder="Enter mobile number">
+      </div>
+
+      <div class="field">
+        <label for="svModel">Car Model *</label>
+        <input id="svModel" required placeholder="Enter car model">
+      </div>
+
+      <div class="field">
+        <label for="svReg">Vehicle Registration Number</label>
+        <input id="svReg" placeholder="Enter vehicle number">
+      </div>
+
+      <div class="field">
+        <label for="svDate">Preferred Service Date</label>
+        <input id="svDate" type="date">
+      </div>
+
+      <div class="field">
+        <label for="svDetails">Service Requirement</label>
+        <textarea id="svDetails" placeholder="Describe your requirement"></textarea>
+      </div>
+
+      <button class="submit" type="submit">Send Service Request →</button>
+      <div class="form-hint">Please wait for showroom confirmation of your appointment.</div>
+    </form>
+  </section>
+
+  <section class="section" id="enquiry">
+    <div class="section-heading">
+      <small>Find your car</small>
+      <h3>New Car Enquiry</h3>
+    </div>
+
+    <form class="form-card" onsubmit="submitEnquiry(event, 'NEW CAR ENQUIRY')">
+      <h4>Tell us what you're looking for</h4>
+      <p>Our team can help you explore available models.</p>
+
+      <div class="field">
+        <label for="enName">Full Name *</label>
+        <input id="enName" required maxlength="80" placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="enPhone">Mobile Number *</label>
+        <input id="enPhone" required type="tel" maxlength="15" placeholder="Enter mobile number">
+      </div>
+
+      <div class="field">
+        <label for="enModel">Interested Model</label>
+        <input id="enModel" placeholder="Which car are you interested in?">
+      </div>
+
+      <div class="field">
+        <label for="enBudget">Approximate Budget</label>
+        <select id="enBudget">
+          <option value="">Select budget</option>
+          <option>Below ₹5 lakh</option>
+          <option>₹5 lakh – ₹8 lakh</option>
+          <option>₹8 lakh – ₹12 lakh</option>
+          <option>₹12 lakh – ₹15 lakh</option>
+          <option>Above ₹15 lakh</option>
+          <option>Not decided</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="enDetails">Additional Details</label>
+        <textarea id="enDetails" placeholder="Tell us about your requirements"></textarea>
+      </div>
+
+      <button class="submit" type="submit">Submit Car Enquiry →</button>
+      <div class="form-hint">Submitting opens WhatsApp with your enquiry details.</div>
+    </form>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <small>Showroom information</small>
+      <h3>Connect with Mandovi Motors</h3>
+    </div>
+
+    <div class="contact-panel">
+      <div class="contact-row">
+        <div class="contact-icon">⌖</div>
+        <div>
+          <small>Location</small>
+          <strong>Mangaluru, Karnataka</strong>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon">◎</div>
+        <div>
+          <small>Official Website</small>
+          <strong>arenaofhampankatta.com</strong>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon">★</div>
+        <div>
+          <small>Google Reviews</small>
+          <strong>Share your experience with us</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <small>SMART BUSINESS CONNECTIONS</small>
+    <strong>VELORA TAP</strong>
+    <p>One Tap. Everything Connected.</p>
+    <div class="copyright">
+      Digital profile experience by VELORA TAP
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  /*
+    VELORA TAP - MARUTI SUZUKI ARENA
+    Configure the real showroom contact details below.
+  */
+
+  const CONFIG = {
+    whatsappNumber: "",
+
+    website:
+      "https://www.arenaofhampankatta.com/",
+
+    googleReview:
+      "https://share.google/1Ojs6mcAAth5IZGsV",
+
+    instagram:
+      "https://www.instagram.com/marutisuzukiofficial/",
+
+    facebook: ""
+  };
+
+  function setLink(id, url) {
+    const element = document.getElementById(id);
+
+    if (url && url.trim()) {
+      element.href = url;
+      element.classList.remove("hidden");
+    } else {
+      element.classList.add("hidden");
+    }
+  }
+
+  setLink("websiteLink", CONFIG.website);
+  setLink("reviewLink", CONFIG.googleReview);
+  setLink("instagramLink", CONFIG.instagram);
+  setLink("facebookLink", CONFIG.facebook);
+
+  if (CONFIG.whatsappNumber) {
+    const number = CONFIG.whatsappNumber.replace(/\D/g, "");
+    setLink("whatsappLink", "https://wa.me/" + number);
+  } else {
+    document.getElementById("whatsappLink").classList.add("hidden");
+  }
+
+  function valueOf(id) {
+    return document.getElementById(id)?.value.trim() || "Not provided";
+  }
+
+  function submitEnquiry(event, type) {
+    event.preventDefault();
+
+    if (!CONFIG.whatsappNumber) {
+      alert(
+        "The showroom WhatsApp number has not been configured yet. Please contact the showroom directly."
+      );
+      return;
+    }
+
+    const number = CONFIG.whatsappNumber.replace(/\D/g, "");
+    let message = "MARUTI SUZUKI ARENA - MANDOVI MOTORS\n";
+    message += "VELORA TAP CUSTOMER ENQUIRY\n\n";
+    message += "Request: " + type + "\n\n";
+
+    if (type === "TEST DRIVE") {
+      message += "Name: " + valueOf("tdName") + "\n";
+      message += "Mobile: " + valueOf("tdPhone") + "\n";
+      message += "Preferred Model: " + valueOf("tdModel") + "\n";
+      message += "Preferred Date: " + valueOf("tdDate") + "\n";
+    }
+
+    if (type === "SERVICE BOOKING") {
+      message += "Name: " + valueOf("svName") + "\n";
+      message += "Mobile: " + valueOf("svPhone") + "\n";
+      message += "Car Model: " + valueOf("svModel") + "\n";
+      message += "Registration: " + valueOf("svReg") + "\n";
+      message += "Preferred Date: " + valueOf("svDate") + "\n";
+      message += "Requirement: " + valueOf("svDetails") + "\n";
+    }
+
+    if (type === "NEW CAR ENQUIRY") {
+      message += "Name: " + valueOf("enName") + "\n";
+      message += "Mobile: " + valueOf("enPhone") + "\n";
+      message += "Interested Model: " + valueOf("enModel") + "\n";
+      message += "Budget: " + valueOf("enBudget") + "\n";
+      message += "Details: " + valueOf("enDetails") + "\n";
+    }
+
+    message += "\nSent through VELORA TAP Digital Profile.";
+
+    const url =
+      "https://wa.me/" + number +
+      "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
