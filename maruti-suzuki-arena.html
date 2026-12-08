@@ -1053,8 +1053,30 @@ function recordMarutiPageAnalytics() {
 // Record external link clicks directly through Supabase REST.
 // No additional Edge Function is required.
 // Internal page anchors and same-site links are deliberately excluded.
-async function recordMarutiLinkClick() {
+async function recordMarutiLinkClick(destination) {
   try {
+    const host = destination.hostname.toLowerCase();
+
+    // Use the event types already permitted by business_events_event_type_check.
+    let eventType = "website_click";
+
+    if (
+      host.includes("instagram.com")
+    ) {
+      eventType = "instagram_click";
+    } else if (
+      host.includes("wa.me") ||
+      host.includes("whatsapp.com") ||
+      host.includes("api.whatsapp.com")
+    ) {
+      eventType = "whatsapp_click";
+    } else if (
+      host.includes("google.") ||
+      host.includes("share.google")
+    ) {
+      eventType = "google_review_click";
+    }
+
     const response = await fetch(
       `${MARUTI_ANALYTICS.supabaseUrl}/rest/v1/business_events`,
       {
@@ -1067,9 +1089,9 @@ async function recordMarutiLinkClick() {
         body: JSON.stringify({
           business_id: "46a2e3f9-12ed-4689-bab7-7b5f73385e5b",
           nfc_card_id: null,
-          event_type: "link_click",
+          event_type: eventType,
           source: "profile",
-          action_key: "external_link_click"
+          action_key: eventType
         }),
         keepalive: true
       }
@@ -1081,7 +1103,7 @@ async function recordMarutiLinkClick() {
       return false;
     }
 
-    console.log("Maruti link click recorded successfully.");
+    console.log(`Maruti ${eventType} recorded successfully.`);
     return true;
   } catch (error) {
     console.error("Maruti link-click tracking error:", error);
@@ -1105,8 +1127,8 @@ document.addEventListener("click", function (event) {
 
   if (destination.origin === window.location.origin) return;
 
-  // Count only an actual external-link click.
-  recordMarutiLinkClick();
+  // Record the click using the event type supported by the database constraint.
+  recordMarutiLinkClick(destination);
 });
 
 recordMarutiPageAnalytics();
