@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--forest:#123b2c;--forest2:#1d5941;--gold:#c5a36a;--cream:#f5f2e9;--paper:#fffdf8;--ink:#20352b;--muted:#78847b;--line:rgba(18,59,44,.12);--shadow:0 24px 70px rgba(16,48,35,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:28px 16px 38px;background:radial-gradient(circle at 8% 5%,rgba(197,163,106,.2),transparent 28%),radial-gradient(circle at 95% 90%,rgba(29,89,65,.13),transparent 32%),var(--cream);font-family:"DM Sans",sans-serif;color:var(--ink)}
@@ -48,10 +49,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.page{wi
 <p class="intro">A premium homestay surrounded by beautiful coffee plantations and nature. Slow down, breathe in the fresh air and enjoy a memorable stay.</p>
 </header>
 <nav class="actions" aria-label="Quick actions">
-<a class="action primary" href="https://wa.me/9632644522?text=Hello%20BlueMist%20Resort%2C%20I%20would%20like%20to%20know%20about%20your%20stay%20and%20booking%20availability." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-<a class="action soft" href="https://bluemisthomestay.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Visit Website</a>
-<a class="action gold" href="https://www.google.com/url?opi=89978449&q=/travel/search%3Fg2lbs%3DALtlYI28wquH-gHzlAepKDVgDOKfH9hgPMeSxLt8N1w3h0JRVkloCFNtUFiSj5oc7FXGBwDfv6NL-YbkFEmI-qAcN4GPsA1hGHvr5yJZBFUim1ZBnV17ClhJs1BWtvnf0MtkpTmkthkH4tRrEpkdm8v4t6dp3ps64EBADaIsnHY2p1nPhZywO21vg1TUq2_t6ltyDuYXqhMx0_EN-UKUoTa0yB2lEf04uQuY_xDgfqJj5im2QnFzaZZ_CUwq1cWanqXlr5Ux9Gh9N3_HvB79NvWCxBIRTzex0iTjxJkJGD1yu62hfoAYS9jlhgQcMdZt69bRkYrpvQhM%26gsas%3D1%26client%3Dmobilesearchapp%26v%3D445.5.1006576801%26hl%3Den-IN%26gl%3Din%26cs%3D1%26ssta%3D1%26q%3Dblue%2Bmist%2Bresort%2Bchikmagalur%26ts%3DCAEaRwopEicyJTB4M2JiYWQ5MTUzY2ExZmMxNToweGE0NmI1MTY3M2JmNDg2ZGYSGhIUCgcI6g8QDBgUEgcI6g8QDBgVGAEyAhAA%26qs%3DMhRDZ3NJMzQzUzNfT3MxTFdrQVJBQjgCQgkJ34b0O2dRa6Q%26ap%3DugEHcmV2aWV3cw%26ictx%3D111%26ved%3D1t:247458&sa=U&ved=2ahUKEwj3r7Hput2YAxWbluEIHRr5CpwQoo0PegQIJRAA&usg=AOvVaw3pKM404G-uSTzX0kS53mHx" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Google Reviews</a>
-<a class="action soft" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+<a class="action primary" data-track-event="whatsapp_click" href="https://wa.me/9632644522?text=Hello%20BlueMist%20Resort%2C%20I%20would%20like%20to%20know%20about%20your%20stay%20and%20booking%20availability." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+<a class="action soft" data-track-event="website_click" href="https://bluemisthomestay.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Visit Website</a>
+<a class="action gold" data-track-event="google_review_click" href="https://www.google.com/url?opi=89978449&q=/travel/search%3Fg2lbs%3DALtlYI28wquH-gHzlAepKDVgDOKfH9hgPMeSxLt8N1w3h0JRVkloCFNtUFiSj5oc7FXGBwDfv6NL-YbkFEmI-qAcN4GPsA1hGHvr5yJZBFUim1ZBnV17ClhJs1BWtvnf0MtkpTmkthkH4tRrEpkdm8v4t6dp3ps64EBADaIsnHY2p1nPhZywO21vg1TUq2_t6ltyDuYXqhMx0_EN-UKUoTa0yB2lEf04uQuY_xDgfqJj5im2QnFzaZZ_CUwq1cWanqXlr5Ux9Gh9N3_HvB79NvWCxBIRTzex0iTjxJkJGD1yu62hfoAYS9jlhgQcMdZt69bRkYrpvQhM%26gsas%3D1%26client%3Dmobilesearchapp%26v%3D445.5.1006576801%26hl%3Den-IN%26gl%3Din%26cs%3D1%26ssta%3D1%26q%3Dblue%2Bmist%2Bresort%2Bchikmagalur%26ts%3DCAEaRwopEicyJTB4M2JiYWQ5MTUzY2ExZmMxNToweGE0NmI1MTY3M2JmNDg2ZGYSGhIUCgcI6g8QDBgUEgcI6g8QDBgVGAEyAhAA%26qs%3DMhRDZ3NJMzQzUzNfT3MxTFdrQVJBQjgCQgkJ34b0O2dRa6Q%26ap%3DugEHcmV2aWV3cw%26ictx%3D111%26ved%3D1t:247458&sa=U&ved=2ahUKEwj3r7Hput2YAxWbluEIHRr5CpwQoo0PegQIJRAA&usg=AOvVaw3pKM404G-uSTzX0kS53mHx" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Google Reviews</a>
+<a class="action soft" data-track-event="instagram_click" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
 </nav>
 <section class="section">
 <h2 class="section-head">About BlueMist</h2>
@@ -66,16 +67,16 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.page{wi
 <section class="section">
 <h2 class="section-head">Connect with us</h2>
 <div class="contact-list">
-<a class="contact-row" href="https://wa.me/9632644522" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span><span class="contact-copy"><small>WhatsApp reservations &amp; enquiries</small><strong>+91 96326 44522</strong></span></a>
-<a class="contact-row" href="https://bluemisthomestay.com/" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-solid fa-globe"></i></span><span class="contact-copy"><small>Official website</small><strong>bluemisthomestay.com</strong></span></a>
-<a class="contact-row" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-brands fa-instagram"></i></span><span class="contact-copy"><small>Follow our journey</small><strong>@bluemist_resort</strong></span></a>
+<a class="contact-row" data-track-event="whatsapp_click" href="https://wa.me/9632644522" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span><span class="contact-copy"><small>WhatsApp reservations &amp; enquiries</small><strong>+91 96326 44522</strong></span></a>
+<a class="contact-row" data-track-event="website_click" href="https://bluemisthomestay.com/" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-solid fa-globe"></i></span><span class="contact-copy"><small>Official website</small><strong>bluemisthomestay.com</strong></span></a>
+<a class="contact-row" data-track-event="instagram_click" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-brands fa-instagram"></i></span><span class="contact-copy"><small>Follow our journey</small><strong>@bluemist_resort</strong></span></a>
 </div>
 </section>
 <div class="socials">
-<a class="social" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-<a class="social" href="https://wa.me/9632644522" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-<a class="social" href="https://bluemisthomestay.com/" target="_blank" rel="noopener" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
-<a class="social" href="https://www.google.com/url?opi=89978449&q=/travel/search%3Fg2lbs%3DALtlYI28wquH-gHzlAepKDVgDOKfH9hgPMeSxLt8N1w3h0JRVkloCFNtUFiSj5oc7FXGBwDfv6NL-YbkFEmI-qAcN4GPsA1hGHvr5yJZBFUim1ZBnV17ClhJs1BWtvnf0MtkpTmkthkH4tRrEpkdm8v4t6dp3ps64EBADaIsnHY2p1nPhZywO21vg1TUq2_t6ltyDuYXqhMx0_EN-UKUoTa0yB2lEf04uQuY_xDgfqJj5im2QnFzaZZ_CUwq1cWanqXlr5Ux9Gh9N3_HvB79NvWCxBIRTzex0iTjxJkJGD1yu62hfoAYS9jlhgQcMdZt69bRkYrpvQhM%26gsas%3D1%26client%3Dmobilesearchapp%26v%3D445.5.1006576801%26hl%3Den-IN%26gl%3Din%26cs%3D1%26ssta%3D1%26q%3Dblue%2Bmist%2Bresort%2Bchikmagalur%26ts%3DCAEaRwopEicyJTB4M2JiYWQ5MTUzY2ExZmMxNToweGE0NmI1MTY3M2JmNDg2ZGYSGhIUCgcI6g8QDBgUEgcI6g8QDBgVGAEyAhAA%26qs%3DMhRDZ3NJMzQzUzNfT3MxTFdrQVJBQjgCQgkJ34b0O2dRa6Q%26ap%3DugEHcmV2aWV3cw%26ictx%3D111%26ved%3D1t:247458&sa=U&ved=2ahUKEwj3r7Hput2YAxWbluEIHRr5CpwQoo0PegQIJRAA&usg=AOvVaw3pKM404G-uSTzX0kS53mHx" target="_blank" rel="noopener" aria-label="Google Reviews"><i class="fa-brands fa-google"></i></a>
+<a class="social" data-track-event="instagram_click" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a class="social" data-track-event="whatsapp_click" href="https://wa.me/9632644522" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a class="social" data-track-event="website_click" href="https://bluemisthomestay.com/" target="_blank" rel="noopener" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+<a class="social" data-track-event="google_review_click" href="https://www.google.com/url?opi=89978449&q=/travel/search%3Fg2lbs%3DALtlYI28wquH-gHzlAepKDVgDOKfH9hgPMeSxLt8N1w3h0JRVkloCFNtUFiSj5oc7FXGBwDfv6NL-YbkFEmI-qAcN4GPsA1hGHvr5yJZBFUim1ZBnV17ClhJs1BWtvnf0MtkpTmkthkH4tRrEpkdm8v4t6dp3ps64EBADaIsnHY2p1nPhZywO21vg1TUq2_t6ltyDuYXqhMx0_EN-UKUoTa0yB2lEf04uQuY_xDgfqJj5im2QnFzaZZ_CUwq1cWanqXlr5Ux9Gh9N3_HvB79NvWCxBIRTzex0iTjxJkJGD1yu62hfoAYS9jlhgQcMdZt69bRkYrpvQhM%26gsas%3D1%26client%3Dmobilesearchapp%26v%3D445.5.1006576801%26hl%3Den-IN%26gl%3Din%26cs%3D1%26ssta%3D1%26q%3Dblue%2Bmist%2Bresort%2Bchikmagalur%26ts%3DCAEaRwopEicyJTB4M2JiYWQ5MTUzY2ExZmMxNToweGE0NmI1MTY3M2JmNDg2ZGYSGhIUCgcI6g8QDBgUEgcI6g8QDBgVGAEyAhAA%26qs%3DMhRDZ3NJMzQzUzNfT3MxTFdrQVJBQjgCQgkJ34b0O2dRa6Q%26ap%3DugEHcmV2aWV3cw%26ictx%3D111%26ved%3D1t:247458&sa=U&ved=2ahUKEwj3r7Hput2YAxWbluEIHRr5CpwQoo0PegQIJRAA&usg=AOvVaw3pKM404G-uSTzX0kS53mHx" target="_blank" rel="noopener" aria-label="Google Reviews"><i class="fa-brands fa-google"></i></a>
 </div>
 <footer class="footer">DIGITAL BUSINESS PROFILE<br><br>POWERED BY <strong>VELORA TAP</strong></footer>
 </article>
@@ -89,6 +90,92 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.page{wi
 const toast=(message)=>{const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");window.setTimeout(()=>el.classList.remove("show"),2400)};
 document.getElementById("shareButton").addEventListener("click",async()=>{const data={title:"BlueMist Resort",text:"Discover BlueMist Resort in Chikkamagaluru.",url:window.location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(window.location.href);toast("Profile link copied.")}else window.prompt("Copy this profile link:",window.location.href)}catch(e){if(e.name!=="AbortError")toast("Unable to share right now.")}});
 document.getElementById("saveContactButton").addEventListener("click",()=>{const v=["BEGIN:VCARD","VERSION:3.0","FN:BlueMist Resort","ORG:BlueMist Resort","TEL;TYPE=CELL:+919632644522","URL:https://bluemisthomestay.com/","ADR;TYPE=WORK:;;Arasinaguppe;Chikkamagaluru;Karnataka;;India","END:VCARD"].join("\r\n");const blob=new Blob([v],{type:"text/vcard;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="BlueMist-Resort.vcf";a.click();URL.revokeObjectURL(url)});
+
+// ============================================================
+// VELORA TAP ANALYTICS — BLUEMIST RESORT
+// Uses the project's public publishable key and existing RPCs.
+// Never place a service-role key in a public HTML file.
+// ============================================================
+(() => {
+  const SUPABASE_URL = "https://oxhympbowvttsffrvuwz.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_k2-dpsZmkOdzRy35_BA4lQ_w6rMCk4S";
+  const BUSINESS_ID = "50bb9c06-c449-4888-bdb0-55e191268003";
+
+  async function recordProfileView() {
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/rpc/record_profile_view`,
+        {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ p_business_id: BUSINESS_ID }),
+          keepalive: true
+        }
+      );
+
+      if (!response.ok) {
+        console.error("BlueMist profile-view tracking failed:", await response.text());
+      }
+    } catch (error) {
+      console.error("BlueMist profile-view tracking error:", error);
+    }
+  }
+
+  async function recordLinkClick(eventType) {
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/rpc/record_link_click`,
+        {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            p_business_id: BUSINESS_ID,
+            p_event_type: eventType
+          }),
+          keepalive: true
+        }
+      );
+
+      if (!response.ok) {
+        console.error(`BlueMist ${eventType} tracking failed:`, await response.text());
+      }
+    } catch (error) {
+      console.error(`BlueMist ${eventType} tracking error:`, error);
+    }
+  }
+
+  // One profile_view event per page load.
+  recordProfileView();
+
+  // Track every WhatsApp, website, Instagram and Google Review link.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-track-event]");
+    if (!link) return;
+
+    const eventType = link.dataset.trackEvent;
+    const allowedEvents = [
+      "google_review_click",
+      "whatsapp_click",
+      "website_click",
+      "instagram_click"
+    ];
+
+    if (allowedEvents.includes(eventType)) {
+      // The link keeps its normal navigation behaviour; keepalive allows
+      // the analytics request to finish while the destination opens.
+      recordLinkClick(eventType);
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
