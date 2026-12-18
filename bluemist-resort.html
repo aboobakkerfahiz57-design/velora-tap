@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b2c">
+<meta name="description" content="BlueMist Resort — a peaceful homestay in Arasinaguppe, Chikkamagaluru, surrounded by coffee plantations and nature.">
+<meta property="og:title" content="BlueMist Resort | Chikkamagaluru">
+<meta property="og:description" content="A peaceful homestay experience in Arasinaguppe, Chikkamagaluru.">
+<meta property="og:image" content="bluemist-logo.png">
+<title>BlueMist Resort | Chikkamagaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--forest:#123b2c;--forest2:#1d5941;--gold:#c5a36a;--cream:#f5f2e9;--paper:#fffdf8;--ink:#20352b;--muted:#78847b;--line:rgba(18,59,44,.12);--shadow:0 24px 70px rgba(16,48,35,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:28px 16px 38px;background:radial-gradient(circle at 8% 5%,rgba(197,163,106,.2),transparent 28%),radial-gradient(circle at 95% 90%,rgba(29,89,65,.13),transparent 32%),var(--cream);font-family:"DM Sans",sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.page{width:min(100%,520px);margin:auto}.profile{overflow:hidden;background:var(--paper);border:1px solid rgba(18,59,44,.1);border-radius:30px;box-shadow:var(--shadow)}
+.cover{height:190px;position:relative;overflow:hidden;background:linear-gradient(130deg,rgba(8,40,28,.96),rgba(29,89,65,.78)),url("bluemist-cover.jpg") center/cover}
+.cover:before,.cover:after{content:"";position:absolute;border:1px solid rgba(231,210,165,.25);border-radius:50%;width:360px;height:360px;right:-150px;top:-220px}.cover:after{width:260px;height:260px;right:-90px;top:-170px}
+.brand-pill{position:absolute;top:22px;left:22px;color:#f7ecd4;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.brand-pill i{color:var(--gold)}
+.identity{text-align:center;padding:0 28px 25px}.logo-wrap{width:124px;height:124px;margin:-66px auto 16px;position:relative;z-index:2;border-radius:50%;background:var(--paper);border:5px solid var(--paper);box-shadow:0 8px 28px rgba(0,0,0,.13);display:grid;place-items:center;overflow:hidden}
+.logo-wrap img{width:100%;height:100%;object-fit:contain;padding:8px}.logo-fallback{display:none;color:var(--forest);font:700 28px "Playfair Display",serif}
+.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#9a7b48;font-weight:700;margin:0 0 9px}.identity h1{font:600 clamp(30px,7vw,39px) "Playfair Display",serif;color:var(--forest);margin:0;line-height:1.1}.subtitle{font-size:12px;color:var(--muted);margin:10px 0 0}.location{display:inline-flex;gap:7px;margin-top:16px;color:#64746a;font-size:12px}.location i{color:var(--gold)}.intro{font-size:14px;line-height:1.85;color:#68756c;max-width:390px;margin:17px auto 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 24px 26px}.action{min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 12px;border-radius:13px;font-size:12px;font-weight:700;border:1px solid var(--line);transition:.2s}.action:hover{transform:translateY(-2px)}.action.primary{background:var(--forest);color:white;border-color:var(--forest)}.action.soft{background:#f0f3ed;color:var(--forest)}.action.gold{background:#f5eddd;color:#765b2d}
+.section{padding:22px 25px;border-top:1px solid var(--line)}.section-head{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:var(--forest);font:600 20px "Playfair Display",serif}.section-head:after{content:"";height:1px;background:var(--line);flex:1}.section p{font-size:13px;line-height:1.8;color:#718076;margin:0}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.feature{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;font-size:11px;font-weight:600;color:#526358}.feature i{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#edf2e9;color:var(--forest2)}
+.contact-list{display:grid;gap:10px}.contact-row{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fffefa}.contact-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#edf2e9;color:var(--forest2)}.contact-copy{min-width:0;flex:1}.contact-copy small{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}.contact-copy strong{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--ink)}
+.socials{display:flex;justify-content:center;gap:12px;padding:22px 20px 27px}.social{width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:#edf2e9;color:var(--forest);font-size:17px;transition:.2s}.social:hover{background:var(--forest);color:white;transform:translateY(-3px)}
+.footer{text-align:center;padding:17px 15px 22px;background:#f8f6ef;border-top:1px solid var(--line);font-size:9px;letter-spacing:1.7px;color:#8b978e}.footer strong{color:var(--forest);font-weight:800}
+.bottom-tools{display:flex;justify-content:center;gap:10px;margin:16px auto 0}.tool{border:1px solid rgba(18,59,44,.16);background:rgba(255,253,248,.7);color:var(--forest);padding:11px 16px;border-radius:30px;font-size:11px;font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173e2e;color:white;padding:12px 18px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:420px){body{padding:12px 10px 25px}.cover{height:160px}.identity{padding-left:20px;padding-right:20px}.actions{padding-left:17px;padding-right:17px}.section{padding:20px 18px}.features{gap:8px}.feature{padding:10px 8px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<article class="profile">
+<div class="cover"><div class="brand-pill"><i class="fa-solid fa-leaf"></i> &nbsp;A nature-inspired stay</div></div>
+<header class="identity">
+<div class="logo-wrap"><img src="bluemist-logo.png" alt="BlueMist Resort logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="logo-fallback">BM</span></div>
+<p class="eyebrow">Resort · Homestay</p>
+<h1>BlueMist Resort</h1>
+<p class="subtitle">A peaceful escape in the heart of Chikkamagaluru</p>
+<div class="location"><i class="fa-solid fa-location-dot"></i> Arasinaguppe, Chikkamagaluru, Karnataka</div>
+<p class="intro">A premium homestay surrounded by beautiful coffee plantations and nature. Slow down, breathe in the fresh air and enjoy a memorable stay.</p>
+</header>
+<nav class="actions" aria-label="Quick actions">
+<a class="action primary" href="https://wa.me/9632644522?text=Hello%20BlueMist%20Resort%2C%20I%20would%20like%20to%20know%20about%20your%20stay%20and%20booking%20availability." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+<a class="action soft" href="https://bluemisthomestay.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Visit Website</a>
+<a class="action gold" href="https://www.google.com/url?opi=89978449&q=/travel/search%3Fg2lbs%3DALtlYI28wquH-gHzlAepKDVgDOKfH9hgPMeSxLt8N1w3h0JRVkloCFNtUFiSj5oc7FXGBwDfv6NL-YbkFEmI-qAcN4GPsA1hGHvr5yJZBFUim1ZBnV17ClhJs1BWtvnf0MtkpTmkthkH4tRrEpkdm8v4t6dp3ps64EBADaIsnHY2p1nPhZywO21vg1TUq2_t6ltyDuYXqhMx0_EN-UKUoTa0yB2lEf04uQuY_xDgfqJj5im2QnFzaZZ_CUwq1cWanqXlr5Ux9Gh9N3_HvB79NvWCxBIRTzex0iTjxJkJGD1yu62hfoAYS9jlhgQcMdZt69bRkYrpvQhM%26gsas%3D1%26client%3Dmobilesearchapp%26v%3D445.5.1006576801%26hl%3Den-IN%26gl%3Din%26cs%3D1%26ssta%3D1%26q%3Dblue%2Bmist%2Bresort%2Bchikmagalur%26ts%3DCAEaRwopEicyJTB4M2JiYWQ5MTUzY2ExZmMxNToweGE0NmI1MTY3M2JmNDg2ZGYSGhIUCgcI6g8QDBgUEgcI6g8QDBgVGAEyAhAA%26qs%3DMhRDZ3NJMzQzUzNfT3MxTFdrQVJBQjgCQgkJ34b0O2dRa6Q%26ap%3DugEHcmV2aWV3cw%26ictx%3D111%26ved%3D1t:247458&sa=U&ved=2ahUKEwj3r7Hput2YAxWbluEIHRr5CpwQoo0PegQIJRAA&usg=AOvVaw3pKM404G-uSTzX0kS53mHx" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Google Reviews</a>
+<a class="action soft" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+</nav>
+<section class="section">
+<h2 class="section-head">About BlueMist</h2>
+<p>Welcome to BlueMist Resort, your nature-filled getaway in Arasinaguppe, Chikkamagaluru. Set amid the region’s beautiful coffee-growing landscape, BlueMist offers a relaxing homestay experience for families, friends and travellers looking to reconnect with nature.</p>
+<div class="features">
+<div class="feature"><i class="fa-solid fa-mug-hot"></i> Coffee plantation surroundings</div>
+<div class="feature"><i class="fa-solid fa-bed"></i> Comfortable stay</div>
+<div class="feature"><i class="fa-solid fa-people-group"></i> Family-friendly getaway</div>
+<div class="feature"><i class="fa-solid fa-mountain-sun"></i> Nature &amp; relaxation</div>
+</div>
+</section>
+<section class="section">
+<h2 class="section-head">Connect with us</h2>
+<div class="contact-list">
+<a class="contact-row" href="https://wa.me/9632644522" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span><span class="contact-copy"><small>WhatsApp reservations &amp; enquiries</small><strong>+91 96326 44522</strong></span></a>
+<a class="contact-row" href="https://bluemisthomestay.com/" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-solid fa-globe"></i></span><span class="contact-copy"><small>Official website</small><strong>bluemisthomestay.com</strong></span></a>
+<a class="contact-row" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener"><span class="contact-icon"><i class="fa-brands fa-instagram"></i></span><span class="contact-copy"><small>Follow our journey</small><strong>@bluemist_resort</strong></span></a>
+</div>
+</section>
+<div class="socials">
+<a class="social" href="https://www.instagram.com/bluemist_resort/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a class="social" href="https://wa.me/9632644522" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a class="social" href="https://bluemisthomestay.com/" target="_blank" rel="noopener" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+<a class="social" href="https://www.google.com/url?opi=89978449&q=/travel/search%3Fg2lbs%3DALtlYI28wquH-gHzlAepKDVgDOKfH9hgPMeSxLt8N1w3h0JRVkloCFNtUFiSj5oc7FXGBwDfv6NL-YbkFEmI-qAcN4GPsA1hGHvr5yJZBFUim1ZBnV17ClhJs1BWtvnf0MtkpTmkthkH4tRrEpkdm8v4t6dp3ps64EBADaIsnHY2p1nPhZywO21vg1TUq2_t6ltyDuYXqhMx0_EN-UKUoTa0yB2lEf04uQuY_xDgfqJj5im2QnFzaZZ_CUwq1cWanqXlr5Ux9Gh9N3_HvB79NvWCxBIRTzex0iTjxJkJGD1yu62hfoAYS9jlhgQcMdZt69bRkYrpvQhM%26gsas%3D1%26client%3Dmobilesearchapp%26v%3D445.5.1006576801%26hl%3Den-IN%26gl%3Din%26cs%3D1%26ssta%3D1%26q%3Dblue%2Bmist%2Bresort%2Bchikmagalur%26ts%3DCAEaRwopEicyJTB4M2JiYWQ5MTUzY2ExZmMxNToweGE0NmI1MTY3M2JmNDg2ZGYSGhIUCgcI6g8QDBgUEgcI6g8QDBgVGAEyAhAA%26qs%3DMhRDZ3NJMzQzUzNfT3MxTFdrQVJBQjgCQgkJ34b0O2dRa6Q%26ap%3DugEHcmV2aWV3cw%26ictx%3D111%26ved%3D1t:247458&sa=U&ved=2ahUKEwj3r7Hput2YAxWbluEIHRr5CpwQoo0PegQIJRAA&usg=AOvVaw3pKM404G-uSTzX0kS53mHx" target="_blank" rel="noopener" aria-label="Google Reviews"><i class="fa-brands fa-google"></i></a>
+</div>
+<footer class="footer">DIGITAL BUSINESS PROFILE<br><br>POWERED BY <strong>VELORA TAP</strong></footer>
+</article>
+<div class="bottom-tools">
+<button class="tool" id="shareButton" type="button"><i class="fa-solid fa-share-nodes"></i> Share Profile</button>
+<button class="tool" id="saveContactButton" type="button"><i class="fa-regular fa-address-card"></i> Save Contact</button>
+</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast=(message)=>{const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");window.setTimeout(()=>el.classList.remove("show"),2400)};
+document.getElementById("shareButton").addEventListener("click",async()=>{const data={title:"BlueMist Resort",text:"Discover BlueMist Resort in Chikkamagaluru.",url:window.location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(window.location.href);toast("Profile link copied.")}else window.prompt("Copy this profile link:",window.location.href)}catch(e){if(e.name!=="AbortError")toast("Unable to share right now.")}});
+document.getElementById("saveContactButton").addEventListener("click",()=>{const v=["BEGIN:VCARD","VERSION:3.0","FN:BlueMist Resort","ORG:BlueMist Resort","TEL;TYPE=CELL:+919632644522","URL:https://bluemisthomestay.com/","ADR;TYPE=WORK:;;Arasinaguppe;Chikkamagaluru;Karnataka;;India","END:VCARD"].join("\r\n");const blob=new Blob([v],{type:"text/vcard;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="BlueMist-Resort.vcf";a.click();URL.revokeObjectURL(url)});
+</script>
+</body>
+</html>
